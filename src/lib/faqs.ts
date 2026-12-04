@@ -23,7 +23,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Does Softmusk offer internships for students?",
-    a: "Yes. Softmusk runs a 6-month internship programme in Belagavi with live projects in React & IIoT, Next.js full-stack, Cloud & DevOps, and UI/UX design, guided by senior engineers. Interns receive an offer letter and a certificate.",
+    a: "Yes. Softmusk runs a 6-month internship programme in Belagavi with live projects in React & IIoT, Next.js full-stack, Cloud & DevOps, and UI/UX design, guided by senior engineers. Diploma students can also intern in Full Stack, Cloud, Cybersecurity, AI/ML, Data Science, IIoT, EV and PLC. Interns receive an offer letter and a certificate.",
   },
   {
     q: "How do I contact Softmusk?",
@@ -84,7 +84,11 @@ export const INTERNSHIP_FAQS: Faq[] = [
   },
   {
     q: "Which internship domains are available?",
-    a: "React & IIoT hardware, Next.js full-stack development with PostgreSQL, Cloud & DevOps with Docker, CI/CD and AWS, and UI/UX product design with Figma and Tailwind CSS.",
+    a: "For degree students: React & IIoT hardware, Next.js full-stack development with PostgreSQL, Cloud & DevOps with Docker, CI/CD and AWS, and UI/UX product design with Figma and Tailwind CSS. For diploma students in Computer Science and IT: Full Stack Development, Cloud Computing, Cybersecurity, AI & Machine Learning and Data Science. For diploma students in Electronics: Industrial IoT (IIoT), Electric Vehicles (EV) and PLC & Industrial Automation.",
+  },
+  {
+    q: "Does Softmusk offer internships for diploma students?",
+    a: "Yes. Diploma students can intern in Full Stack Development, Cloud Computing, Cybersecurity, AI & Machine Learning or Data Science, and Electronics diploma students in IIoT, EV or PLC & Industrial Automation. The PLC internship is free and comes with a stipend.",
   },
   {
     q: "Do interns get a certificate?",
@@ -92,7 +96,7 @@ export const INTERNSHIP_FAQS: Faq[] = [
   },
   {
     q: "Who can apply for a Softmusk internship?",
-    a: "Engineering, BCA, MCA and other computer science students and recent graduates who want hands-on experience on real software projects.",
+    a: "Engineering, BCA, MCA and other computer science students and recent graduates, and diploma (polytechnic) students in Computer Science, IT, Electronics and Electrical branches who want hands-on experience on real projects.",
   },
   {
     q: "How do I apply for an internship at Softmusk?",

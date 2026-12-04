@@ -1,19 +1,22 @@
 "use client";
 
-import React from "react";
+import React, { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronDown, Mail } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { FormStatus, HoneypotField } from "@/components/ui/FormStatus";
 import { CONTACT_EMAIL } from "@/lib/mailto";
 import { useEnquiry } from "@/lib/useEnquiry";
+import { DIPLOMA_GROUPS, DIPLOMA_TRACKS, INTERNSHIP_TRACKS, diplomaProgram } from "@/lib/programs";
 
-const PROGRAMS = [
-  "Next.js Full-Stack",
-  "React & IIoT Hardware",
-  "Cloud & DevOps",
-  "UI/UX Product Design",
-];
+const DEGREE_PROGRAMS = INTERNSHIP_TRACKS.map((t) => t.title);
+const DIPLOMA_UNSURE = diplomaProgram("Not sure yet");
+const DIPLOMA_OPTIONS = DIPLOMA_GROUPS.map((g) => ({
+  label: `Diploma – ${g.label}`,
+  programs: DIPLOMA_TRACKS.filter((t) => t.group === g.id).map((t) => diplomaProgram(t.title)),
+}));
+const ALL_PROGRAMS = new Set<string>([...DEGREE_PROGRAMS, ...DIPLOMA_OPTIONS.flatMap((g) => g.programs), DIPLOMA_UNSURE]);
 
 const FEATURES = [
   "Live project experience",
@@ -27,6 +30,43 @@ const STEPS = [
   "We review it and reply within 2 working days",
   "Short call with a mentor, then your onboarding date",
 ];
+
+function ProgramSelect({ initial = "" }: { initial?: string }) {
+  const [program, setProgram] = useState(initial);
+  return (
+    <select
+      id="reg-program"
+      name="program"
+      required
+      value={program}
+      onChange={(e) => setProgram(e.target.value)}
+      className="h-12 w-full appearance-none rounded-[10px] border border-slate-200 bg-slate-50 px-4 pr-10 text-base text-slate-900 outline-none transition-colors focus-visible:border-cyan-500 focus-visible:ring-3 focus-visible:ring-cyan-500/20 invalid:text-slate-400"
+    >
+      <option value="" disabled>Choose a domain</option>
+      <optgroup label="Degree / graduate tracks" className="text-slate-900">
+        {DEGREE_PROGRAMS.map((p) => (
+          <option key={p} value={p} className="text-slate-900">{p}</option>
+        ))}
+      </optgroup>
+      {DIPLOMA_OPTIONS.map((g) => (
+        <optgroup key={g.label} label={g.label} className="text-slate-900">
+          {g.programs.map((p) => (
+            <option key={p} value={p} className="text-slate-900">{p.replace("Diploma – ", "")}</option>
+          ))}
+        </optgroup>
+      ))}
+      <optgroup label="Diploma – other" className="text-slate-900">
+        <option value={DIPLOMA_UNSURE} className="text-slate-900">Not sure yet, please suggest one</option>
+      </optgroup>
+    </select>
+  );
+}
+
+/** "Apply" links on /internships pass ?program=… so the right domain is already picked. */
+function ProgramFromQuery() {
+  const wanted = useSearchParams().get("program") ?? "";
+  return <ProgramSelect key={wanted} initial={ALL_PROGRAMS.has(wanted) ? wanted : ""} />;
+}
 
 const fieldClass =
   "h-12 bg-slate-50 border-slate-200 focus-visible:border-cyan-500 focus-visible:ring-cyan-500/20 shadow-none text-base rounded-[10px] px-4";
@@ -68,7 +108,7 @@ export default function RegistrationPage() {
               Launch Your Tech Career Today.
             </h1>
             <p className="text-slate-600 mt-4 text-lg">
-              Apply for our intensive 6-month internship program. Fill in your details and we&apos;ll get back to you with next steps.
+              Apply for our internship programme, open to degree and diploma students. Fill in your details and we&apos;ll get back to you with next steps.
             </p>
           </div>
 
@@ -134,18 +174,9 @@ export default function RegistrationPage() {
             <div className="space-y-2">
               <label htmlFor="reg-program" className={labelClass}>Internship Program</label>
               <div className="relative">
-                <select
-                  id="reg-program"
-                  name="program"
-                  required
-                  defaultValue=""
-                  className="h-12 w-full appearance-none rounded-[10px] border border-slate-200 bg-slate-50 px-4 pr-10 text-base text-slate-900 outline-none transition-colors focus-visible:border-cyan-500 focus-visible:ring-3 focus-visible:ring-cyan-500/20 invalid:text-slate-400"
-                >
-                  <option value="" disabled>Choose a domain</option>
-                  {PROGRAMS.map((p) => (
-                    <option key={p} value={p} className="text-slate-900">{p}</option>
-                  ))}
-                </select>
+                <Suspense fallback={<ProgramSelect />}>
+                  <ProgramFromQuery />
+                </Suspense>
                 <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               </div>
             </div>
@@ -154,7 +185,7 @@ export default function RegistrationPage() {
               <label htmlFor="reg-college" className={labelClass}>
                 College &amp; Year <span className="font-normal text-slate-400">(optional)</span>
               </label>
-              <Input id="reg-college" name="college" placeholder="e.g. B.Tech CSE, 3rd year" maxLength={120} className={fieldClass} />
+              <Input id="reg-college" name="college" placeholder="e.g. B.E. CSE 3rd yr / Diploma ECE 2nd yr" maxLength={120} className={fieldClass} />
             </div>
 
             <div className="space-y-2">

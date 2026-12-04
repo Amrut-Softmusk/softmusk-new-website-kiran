@@ -166,28 +166,33 @@ const officePlace = {
 };
 
 /** One Course per internship track; the programme runs on site at the Belagavi office. */
-export function internshipCourses(tracks: readonly { title: string; description: string }[], duration: string) {
+export function internshipCourses(
+  tracks: readonly { title: string; description: string }[],
+  duration?: string,
+  opts: { listName?: string; courseSuffix?: string } = {}
+) {
+  const { listName = "Softmusk internship tracks", courseSuffix = "Internship" } = opts;
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Softmusk internship tracks",
+    name: listName,
     itemListElement: tracks.map((t, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "Course",
-        name: `${t.title} Internship`,
+        name: `${t.title} ${courseSuffix}`,
         description: t.description,
         url: absoluteUrl("/internships"),
         provider: { "@id": ORG_ID },
-        timeRequired: duration,
+        ...(duration && { timeRequired: duration }),
         educationalCredentialAwarded: "Internship certificate",
         inLanguage: "en",
         hasCourseInstance: {
           "@type": "CourseInstance",
           courseMode: "Onsite",
           location: officePlace,
-          courseWorkload: duration,
+          ...(duration && { courseWorkload: duration }),
         },
       },
     })),

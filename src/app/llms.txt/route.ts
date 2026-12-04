@@ -2,7 +2,7 @@
 // Built from the same data as the pages, so it stays in sync.
 import { FULL_ADDRESS, SITE, absoluteUrl } from "@/lib/site";
 import { HOME_FAQS, INTERNSHIP_FAQS, PRODUCTS_FAQS, SERVICES_FAQS, WORKSHOP_FAQS, type Faq } from "@/lib/faqs";
-import { INTERNSHIP_DURATION, INTERNSHIP_TRACKS, WORKSHOP_TOPICS } from "@/lib/programs";
+import { DIPLOMA_GROUPS, DIPLOMA_TRACKS, INTERNSHIP_DURATION, INTERNSHIP_TRACKS, WORKSHOP_TOPICS } from "@/lib/programs";
 import { servicesData } from "../(public)/services/[slug]/data";
 import { productsData } from "../(public)/products/[slug]/data";
 
@@ -21,6 +21,10 @@ function build() {
     .map(([slug, p]) => `- [${p.name}](${absoluteUrl(`/products/${slug}`)}) — ${p.tag}: ${p.desc}`)
     .join("\n");
   const tracks = INTERNSHIP_TRACKS.map((t) => `- ${t.title}`).join("\n");
+  const diploma = DIPLOMA_GROUPS.map((g) => {
+    const list = DIPLOMA_TRACKS.filter((t) => t.group === g.id).map((t) => ("badge" in t ? `${t.title} (${t.badge})` : t.title));
+    return `- ${g.label}: ${list.join(", ")}`;
+  }).join("\n");
 
   return `# ${SITE.legalName}
 
@@ -50,9 +54,13 @@ ${products}
 
 ## Internships
 
-A ${INTERNSHIP_DURATION.label} on-site internship programme in Belagavi with live projects, mentorship from senior engineers, an offer letter and a certificate. Tracks:
+An on-site internship programme in Belagavi (${INTERNSHIP_DURATION.label} for degree tracks) with live projects, mentorship from senior engineers, an offer letter and a certificate. Tracks:
 
 ${tracks}
+
+Internships for diploma (polytechnic) students:
+
+${diploma}
 
 Details: ${absoluteUrl("/internships")} · Apply: ${absoluteUrl("/internship-registration")}
 

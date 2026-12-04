@@ -61,7 +61,7 @@ export function DomainStickyScroll({ content }: { content: DomainContent[] }) {
               </h2>
               <p className="text-slate-400 text-lg md:text-xl mb-10 leading-relaxed max-w-lg">{item.description}</p>
               <Link
-                href="/internship-registration"
+                href={`/internship-registration?program=${encodeURIComponent(item.title)}`}
                 className="group relative inline-flex items-center justify-center px-8 py-3.5 bg-blue-600 text-white font-bold rounded-[10px] overflow-hidden transition-[scale,box-shadow] hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.4)] w-max"
               >
                 <span className="relative z-10 flex items-center gap-2">

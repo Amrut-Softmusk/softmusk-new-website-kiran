@@ -3,11 +3,12 @@
 import { useRef } from "react";
 import { motion, useScroll, useMotionValue, useSpring } from "framer-motion";
 import type { Variants } from "framer-motion";
-import { ShieldCheck, TerminalSquare, CheckCircle2, XCircle } from "lucide-react";
+import { ShieldCheck, TerminalSquare, CheckCircle2, XCircle, GraduationCap, ArrowDown } from "lucide-react";
 import { DotExpandButton } from "@/components/ui/DotExpandButton";
 import { SplitText } from "@/components/ui/SplitText";
 import { MagneticWrapper } from "@/components/ui/MagneticWrapper";
 import { DomainStickyScroll } from "@/components/ui/DomainStickyScroll";
+import { DiplomaInternships } from "@/components/internships/DiplomaInternships";
 import { FaReact, FaAws, FaDocker, FaFigma } from "react-icons/fa";
 import { SiNextdotjs, SiTailwindcss, SiPostgresql, SiGithubactions } from "react-icons/si";
 import { MdOutlineSensors } from "react-icons/md";
@@ -149,25 +150,33 @@ export default function InternshipsPage() {
             initial="hidden" animate="visible" variants={fadeUp} custom={2}
             className="text-lg md:text-2xl text-slate-400 font-medium leading-relaxed max-w-3xl mx-auto mb-12"
           >
-            Bridge the gap between academic theory and hardcore production engineering. Join our remote internship cohort and write code that powers real enterprise software.
+            Bridge the gap between academic theory and production engineering. Join our on-site internship in Belagavi, open to degree and diploma students, and build work that powers real enterprise software.
           </motion.p>
 
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <MagneticWrapper>
               <DotExpandButton href="/internship-registration" variant="primary" size="lg" className="shadow-[0_0_40px_rgba(59,130,246,0.3)]">
                 Apply For Cohort
               </DotExpandButton>
             </MagneticWrapper>
+            <a
+              href="#diploma-internships"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-white/15 bg-white/5 px-5 text-sm font-bold text-slate-200 backdrop-blur transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <GraduationCap aria-hidden="true" className="h-4 w-4 text-blue-400" />
+              Diploma student? See domains
+              <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
           </motion.div>
         </div>
       </section>
 
       {/* ══════ PARADIGM SHIFT SECTION (Psychology) ══════ */}
-      <section className="relative py-32 px-6 border-y border-slate-100 bg-white">
+      <section className="relative py-20 md:py-32 px-4 sm:px-6 border-y border-slate-100 bg-white">
         <div className="max-w-[1200px] mx-auto">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeUp}
-            className="text-center mb-20"
+            className="text-center mb-12 md:mb-20"
           >
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-6 text-slate-900">The Agency Standard</h2>
             <p className="text-slate-500 text-lg max-w-2xl mx-auto">The industry doesn&apos;t care about the toy project you built in a weekend. We train you for the reality of high-stakes software engineering.</p>
@@ -180,7 +189,7 @@ export default function InternshipsPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ type: "spring", stiffness: 60, damping: 20 }}
-              className="p-8 rounded-[10px] bg-red-50 border border-red-100"
+              className="p-6 sm:p-8 rounded-[10px] bg-red-50 border border-red-100"
             >
               <div className="flex items-center gap-3 mb-8">
                 <div aria-hidden="true" className="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center text-red-600">
@@ -221,7 +230,7 @@ export default function InternshipsPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.2 }}
-              className="p-8 rounded-[10px] bg-blue-50 border border-blue-100 relative overflow-hidden"
+              className="p-6 sm:p-8 rounded-[10px] bg-blue-50 border border-blue-100 relative overflow-hidden"
             >
               <div aria-hidden="true" className="absolute top-0 right-0 w-64 h-64 bg-blue-400/10 blur-[80px] rounded-full pointer-events-none" />
               <div className="relative z-10">
@@ -264,10 +273,13 @@ export default function InternshipsPage() {
       {/* ══════ DOMAIN SECTIONS (Sticky Product Scroll) ══════ */}
       <DomainStickyScroll content={domainData} />
 
+      {/* ══════ DIPLOMA INTERNSHIPS ══════ */}
+      <DiplomaInternships />
+
       {/* ══════ WORKFLOW TIMELINE ══════ */}
-      <section className="relative py-32 px-6 bg-slate-50 border-t border-slate-100">
+      <section className="relative py-20 md:py-32 px-4 sm:px-6 bg-slate-50 border-t border-slate-100">
         <div className="max-w-[1000px] mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mb-20">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mb-12 md:mb-20">
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-6 text-slate-900">The Pipeline</h2>
             <p className="text-slate-500 text-lg">How you will operate during your time at Softmusk.</p>
           </motion.div>
@@ -329,7 +341,7 @@ export default function InternshipsPage() {
       </section>
 
       {/* ══════ CTA SECTION ══════ */}
-      <section className="relative py-32 px-6 overflow-hidden bg-slate-950 text-white">
+      <section className="relative py-20 md:py-32 px-4 sm:px-6 overflow-hidden bg-slate-950 text-white">
         <motion.div
           animate={{ scale: [1, 1.05, 1], opacity: [0.1, 0.15, 0.1] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -360,7 +372,7 @@ export default function InternshipsPage() {
           </motion.div>
           <h2 className="text-4xl md:text-6xl font-heading font-black mb-6">Ready to Commit?</h2>
           <p className="text-lg sm:text-xl text-slate-300 font-medium mb-12 max-w-2xl mx-auto">
-            Spots for our upcoming cohort are extremely limited. Secure your position and begin your transition from student to software engineer.
+            Spots in every batch are limited, for degree and diploma students alike. Secure your place and start your move from student to engineer.
           </p>
 
           <MagneticWrapper className="inline-block">
