@@ -15,6 +15,8 @@ export const SITE = {
   phone: "+918971020906",
   phoneDisplay: "+91 89710 20906",
   whatsapp: "https://wa.me/918971020906",
+  /** VTU's official internship portal: students of VTU-affiliated colleges apply here. */
+  vtuInternyet: "https://vtu.internyet.in/companies/softmusk-info-pvt-ltd",
   address: {
     street: "3rd Floor, Adishakti Apartment, Opposite Fire Brigade Station, Khanapur Road, Shastri Nagar",
     locality: "Belagavi",

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useMotionValue, useSpring } from "framer-motion";
 import type { Variants } from "framer-motion";
-import { ShieldCheck, TerminalSquare, CheckCircle2, XCircle, GraduationCap, ArrowDown } from "lucide-react";
+import { ShieldCheck, TerminalSquare, CheckCircle2, XCircle, GraduationCap, ArrowDown, ArrowUpRight, Landmark } from "lucide-react";
 import { DotExpandButton } from "@/components/ui/DotExpandButton";
 import { SplitText } from "@/components/ui/SplitText";
 import { MagneticWrapper } from "@/components/ui/MagneticWrapper";
@@ -13,6 +13,7 @@ import { FaReact, FaAws, FaDocker, FaFigma } from "react-icons/fa";
 import { SiNextdotjs, SiTailwindcss, SiPostgresql, SiGithubactions } from "react-icons/si";
 import { MdOutlineSensors } from "react-icons/md";
 import { INTERNSHIP_TRACKS } from "@/lib/programs";
+import { SITE } from "@/lib/site";
 
 const domainData = [
   {
@@ -166,6 +167,31 @@ export default function InternshipsPage() {
               <GraduationCap aria-hidden="true" className="h-4 w-4 text-blue-400" />
               Diploma student? See domains
               <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial="hidden" animate="visible" variants={fadeUp} custom={4}
+            className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-5 rounded-[10px] border border-blue-500/30 bg-blue-500/10 p-6 text-center backdrop-blur sm:flex-row sm:p-8 sm:text-left"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-blue-500 text-white">
+              <Landmark aria-hidden="true" className="h-6 w-6" />
+            </span>
+            <div className="flex-1">
+              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-blue-400">For VTU students</p>
+              <p className="mt-2 text-base font-medium leading-relaxed text-slate-300">
+                Studying at a VTU-affiliated college? Apply for your internship through the official VTU Internyet portal.
+              </p>
+            </div>
+            <a
+              href={SITE.vtuInternyet}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-12 shrink-0 items-center gap-2 rounded-[10px] bg-blue-600 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-500"
+            >
+              Apply on VTU Internyet
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
           </motion.div>
         </div>
@@ -380,6 +406,20 @@ export default function InternshipsPage() {
               Begin Registration
             </DotExpandButton>
           </MagneticWrapper>
+
+          <p className="mt-8 text-sm font-medium text-slate-400">
+            From a VTU-affiliated college?{" "}
+            <a
+              href={SITE.vtuInternyet}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-bold text-blue-400 underline-offset-4 transition-colors hover:text-blue-300 hover:underline"
+            >
+              Apply through VTU Internyet
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </p>
         </motion.div>
       </section>
 

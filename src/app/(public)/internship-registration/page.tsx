@@ -3,11 +3,12 @@
 import React, { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, ChevronDown, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Landmark, Mail } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { FormStatus, HoneypotField } from "@/components/ui/FormStatus";
 import { CONTACT_EMAIL } from "@/lib/mailto";
 import { useEnquiry } from "@/lib/useEnquiry";
+import { SITE } from "@/lib/site";
 import { DIPLOMA_GROUPS, DIPLOMA_TRACKS, INTERNSHIP_TRACKS, diplomaProgram } from "@/lib/programs";
 
 const DEGREE_PROGRAMS = INTERNSHIP_TRACKS.map((t) => t.title);
@@ -110,6 +111,28 @@ export default function RegistrationPage() {
             <p className="text-slate-600 mt-4 text-lg">
               Apply for our internship programme, open to degree and diploma students. Fill in your details and we&apos;ll get back to you with next steps.
             </p>
+          </div>
+
+          <div className="flex gap-4 rounded-[10px] border border-blue-100 bg-blue-50 p-6">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-blue-600 text-white">
+              <Landmark aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-bold text-slate-900">Studying at a VTU-affiliated college?</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                VTU students apply for the internship through the official VTU Internyet portal.
+              </p>
+              <a
+                href={SITE.vtuInternyet}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 underline-offset-4 transition-colors hover:text-blue-700 hover:underline"
+              >
+                Apply on VTU Internyet
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
           </div>
 
           <ul className="space-y-4 pt-2">

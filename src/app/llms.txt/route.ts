@@ -63,6 +63,7 @@ Internships for diploma (polytechnic) students:
 ${diploma}
 
 Details: ${absoluteUrl("/internships")} · Apply: ${absoluteUrl("/internship-registration")}
+VTU students: students of VTU-affiliated colleges apply through the VTU Internyet portal: ${SITE.vtuInternyet}
 
 ## Campus workshops
 

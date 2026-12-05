@@ -23,7 +23,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Does Softmusk offer internships for students?",
-    a: "Yes. Softmusk runs a 6-month internship programme in Belagavi with live projects in React & IIoT, Next.js full-stack, Cloud & DevOps, and UI/UX design, guided by senior engineers. Diploma students can also intern in Full Stack, Cloud, Cybersecurity, AI/ML, Data Science, IIoT, EV and PLC. Interns receive an offer letter and a certificate.",
+    a: "Yes. Softmusk runs a 6-month internship programme in Belagavi with live projects in React & IIoT, Next.js full-stack, Cloud & DevOps, and UI/UX design, guided by senior engineers. Diploma students can also intern in Full Stack, Cloud, Cybersecurity, AI/ML, Data Science, IIoT, EV and PLC. Interns receive an offer letter and a certificate. Students of VTU-affiliated colleges apply through the VTU Internyet portal.",
   },
   {
     q: "How do I contact Softmusk?",
@@ -100,7 +100,11 @@ export const INTERNSHIP_FAQS: Faq[] = [
   },
   {
     q: "How do I apply for an internship at Softmusk?",
-    a: `Fill in the form at ${SITE.url}/internship-registration and choose your domain. The team contacts you with the next batch and schedule.`,
+    a: `Students of VTU-affiliated colleges apply through the VTU Internyet portal at ${SITE.vtuInternyet}. Everyone else fills in the form at ${SITE.url}/internship-registration and chooses a domain. The team contacts you with the next batch and schedule.`,
+  },
+  {
+    q: "How do VTU students apply for a Softmusk internship?",
+    a: `If you study at a VTU-affiliated college, apply through VTU's official internship portal, VTU Internyet, at ${SITE.vtuInternyet}. Softmusk Info Pvt Ltd is listed there as an internship provider.`,
   },
 ];
 
