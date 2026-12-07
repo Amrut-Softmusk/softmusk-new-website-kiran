@@ -52,6 +52,9 @@ export const SITE = {
     "IT internship in Belagavi",
     "engineering internship Karnataka",
     "college workshops Belagavi",
+    "VTU internship in Belgaum",
+    "diploma internship Belgaum",
+    "Softmusk Belgaum",
   ],
 } as const;
 

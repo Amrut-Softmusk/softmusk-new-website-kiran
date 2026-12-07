@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
+import { serviceFaqs } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbs, serviceSchema } from "@/lib/schema";
 import { servicesData } from "./data";
@@ -20,10 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {};
   return pageMetadata({
     title: `${service.title} Services in Belagavi`,
-    description: `${service.tagline} ${service.category} by Softmusk Info Pvt. Ltd., Belagavi — for businesses across India.`,
+    description: `${service.tagline} ${service.category} by Softmusk Info Pvt. Ltd., Belagavi (Belgaum) — for businesses across India.`,
     path: `/services/${slug}`,
     image: service.heroImage,
-    keywords: [service.title, service.category, `${service.title} Belagavi`, ...service.offerings.map((o) => o.title)],
+    keywords: [
+      service.title,
+      service.category,
+      `${service.title} Belagavi`,
+      `${service.title} Belgaum`,
+      `${service.title} company in Belgaum`,
+      `Softmusk ${service.title}`,
+      ...service.offerings.map((o) => o.title),
+    ],
   });
 }
 
@@ -44,6 +54,12 @@ export default async function ServiceDetailPage({ params }: Props) {
         ]}
       />
       <ServiceDetailView slug={slug} />
+      <FaqSection
+        id="faq"
+        faqs={serviceFaqs(service)}
+        title={`${service.title}: common questions`}
+        intro={`What businesses ask Softmusk before starting a ${service.title.toLowerCase()} project.`}
+      />
     </>
   );
 }

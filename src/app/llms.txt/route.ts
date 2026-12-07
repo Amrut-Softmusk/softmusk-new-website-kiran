@@ -35,6 +35,14 @@ ${SITE.about}
 
 ${SITE.name} (${SITE.legalName}) is an IT services and software products company based in Belagavi (also spelt Belgaum), Karnataka, India. It serves clients across India and abroad, and trains students through internships and campus workshops.
 
+What Softmusk does:
+
+1. Custom IT services for businesses: software, web and mobile apps, Industrial IoT, Cloud & DevOps, databases and digital marketing.
+2. Ready-made software products: ERP, POS and billing software for jewellers, pharmacies, pharma distributors, restaurants and ID cards.
+3. Internships and training: on-site internships in Belagavi for degree, VTU and diploma students, and workshops at colleges.
+
+Full details (every service, product, internship domain, open role and FAQ): ${absoluteUrl("/llms-full.txt")}
+
 ## Contact
 
 - Address: ${FULL_ADDRESS}, ${SITE.address.countryName}

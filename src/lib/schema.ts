@@ -21,6 +21,12 @@ const PRODUCT_LINKS = [
   { name: "Softmusk ID ERP", path: "/products/student-id-erp" },
 ];
 
+const TRAINING_LINKS = [
+  { name: "IT Internship Programme", path: "/internships", type: "Course" },
+  { name: "VTU Internship in Belgaum", path: "/vtu-internship", type: "Course" },
+  { name: "Technical Workshops for Colleges", path: "/workshops", type: "Service" },
+];
+
 const postalAddress = {
   "@type": "PostalAddress",
   streetAddress: SITE.address.street,
@@ -39,7 +45,7 @@ export function siteGraph() {
         "@type": ["Organization", "ProfessionalService"],
         "@id": ORG_ID,
         name: SITE.legalName,
-        alternateName: [SITE.name, "SoftMusk", "Softmusk Info", "Softmusk Belagavi"],
+        alternateName: [SITE.name, "SoftMusk", "Softmusk Info", "Softmusk Belagavi", "Softmusk Belgaum"],
         url: absoluteUrl("/"),
         logo: { "@type": "ImageObject", url: absoluteUrl("/softmusk-logo-full.png"), width: 720, height: 226 },
         image: absoluteUrl("/opengraph-image"),
@@ -51,7 +57,7 @@ export function siteGraph() {
         address: postalAddress,
         hasMap: SITE.mapsUrl,
         areaServed: [
-          { "@type": "City", name: "Belagavi" },
+          { "@type": "City", name: "Belagavi", alternateName: "Belgaum" },
           { "@type": "State", name: "Karnataka" },
           { "@type": "Country", name: "India" },
         ],
@@ -63,7 +69,14 @@ export function siteGraph() {
           "Industrial IoT",
           "Database Consultancy",
           "Digital Marketing",
+          "Jewellery ERP Software",
+          "Pharmacy Billing Software",
+          "Restaurant POS Software",
+          "ID Card Management Software",
           "IT Training and Internships",
+          "VTU Internships",
+          "Diploma Internships",
+          "Campus Technical Workshops",
         ],
         contactPoint: [
           {
@@ -87,6 +100,10 @@ export function siteGraph() {
             ...PRODUCT_LINKS.map((p) => ({
               "@type": "Offer",
               itemOffered: { "@type": "SoftwareApplication", name: p.name, url: absoluteUrl(p.path), applicationCategory: "BusinessApplication" },
+            })),
+            ...TRAINING_LINKS.map((t) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": t.type, name: t.name, url: absoluteUrl(t.path), provider: { "@id": ORG_ID } },
             })),
           ],
         },

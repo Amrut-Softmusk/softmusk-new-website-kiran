@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
+import { productFaqs } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbs, softwareSchema } from "@/lib/schema";
 import { productsData } from "./data";
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: product.tagline + " " + product.desc.split(". ")[0] + ".",
     path: `/products/${CANONICAL_SLUG[slug] ?? slug}`,
     image: product.heroImage,
-    keywords: [product.name, product.tag, ...product.highlights],
+    keywords: [product.name, `${product.name} Softmusk`, product.tag, `${product.tag} software Belgaum`, ...product.highlights],
   });
 }
 
@@ -54,6 +56,12 @@ export default async function ProductDetailPage({ params }: Props) {
         ]}
       />
       <ProductDetailView slug={slug} />
+      <FaqSection
+        id="faq"
+        faqs={productFaqs(product)}
+        title={`${product.name}: common questions`}
+        intro={`${product.tag} from Softmusk, Belagavi.`}
+      />
     </>
   );
 }

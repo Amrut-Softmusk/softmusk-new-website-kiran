@@ -161,3 +161,60 @@ export const WORKSHOP_FAQS: Faq[] = [
     a: `Use the request form on the workshops page, email ${SITE.email}, or call ${SITE.phoneDisplay} to plan dates and topics.`,
   },
 ];
+
+const listJoin = (items: readonly string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+/** Per-service questions, built from the service's own page data so answers always match what the page says. */
+export function serviceFaqs(s: {
+  title: string;
+  category: string;
+  description: string;
+  offerings: readonly { title: string }[];
+  useCases: readonly { title: string; description: string }[];
+}): Faq[] {
+  return [
+    {
+      q: `What does Softmusk's ${s.title} service include?`,
+      a: `Softmusk's ${s.title} service covers ${listJoin(s.offerings.map((o) => o.title))}. ${s.description}`,
+    },
+    {
+      q: `Which company provides ${s.title} services in Belgaum (Belagavi)?`,
+      a: `${SITE.legalName} provides ${s.title} (${s.category}) from its office at ${FULL_ADDRESS}. The in-house team works with businesses in Belagavi, across India and abroad.`,
+    },
+    {
+      q: `Which industries does Softmusk deliver ${s.title} for?`,
+      a: s.useCases.map((u) => `${u.title}: ${u.description}`).join(" "),
+    },
+    {
+      q: `How do I get a quote for ${s.title} from Softmusk?`,
+      a: `Send your requirements through ${SITE.url}/contact, email ${SITE.email}, or call or WhatsApp ${SITE.phoneDisplay}. The team reviews the scope and replies with next steps.`,
+    },
+  ];
+}
+
+/** Per-product questions, built from the product's own page data. */
+export function productFaqs(p: {
+  name: string;
+  tag: string;
+  tagline: string;
+  features: readonly { title: string }[];
+  externalUrl?: string;
+}): Faq[] {
+  return [
+    {
+      q: `What is ${p.name}?`,
+      a: `${p.name} (${p.tag}) is a software product made by ${SITE.legalName}, Belagavi (Belgaum), Karnataka. ${p.tagline}`,
+    },
+    {
+      q: `What are the main features of ${p.name}?`,
+      a: `${p.name} includes ${listJoin(p.features.map((f) => f.title))}.`,
+    },
+    {
+      q: `How do I get a demo or price for ${p.name}?`,
+      a: `Use the demo request form on this page, call or WhatsApp ${SITE.phoneDisplay}, or email ${SITE.email}. The team will arrange a walkthrough and discuss pricing.${
+        p.externalUrl ? ` The product site is ${p.externalUrl}.` : ""
+      }`,
+    },
+  ];
+}
