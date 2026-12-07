@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useScroll, useMotionValue, useSpring } from "framer-motion";
 import type { Variants } from "framer-motion";
-import { ShieldCheck, TerminalSquare, CheckCircle2, XCircle, GraduationCap, ArrowDown, ArrowUpRight, Landmark } from "lucide-react";
+import { ShieldCheck, TerminalSquare, CheckCircle2, XCircle, GraduationCap, ArrowDown, ArrowRight, ArrowUpRight, Landmark } from "lucide-react";
 import { DotExpandButton } from "@/components/ui/DotExpandButton";
 import { SplitText } from "@/components/ui/SplitText";
 import { MagneticWrapper } from "@/components/ui/MagneticWrapper";
@@ -182,6 +183,13 @@ export default function InternshipsPage() {
               <p className="mt-2 text-base font-medium leading-relaxed text-slate-300">
                 Studying at a VTU-affiliated college? Apply for your internship through the official VTU Internyet portal.
               </p>
+              <Link
+                href="/vtu-internship"
+                className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-blue-400 underline-offset-4 transition-colors hover:text-blue-300 hover:underline"
+              >
+                VTU internship domains and steps
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </div>
             <a
               href={SITE.vtuInternyet}

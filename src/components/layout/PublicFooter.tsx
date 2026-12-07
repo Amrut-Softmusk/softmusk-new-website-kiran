@@ -32,6 +32,7 @@ const FOOTER_LINKS = [
     title: "Academy",
     links: [
       { name: "Internships", href: "/internships" },
+      { name: "VTU Internship", href: "/vtu-internship" },
       { name: "Apply for Internship", href: "/internship-registration" },
       { name: "Campus Workshops", href: "/workshops" },
       { name: "Careers", href: "/careers" },

@@ -125,3 +125,54 @@ export const DIPLOMA_TRACKS = [
   image: string;
   badge?: string;
 }[];
+
+/**
+ * Internship domains for students of VTU-affiliated colleges (they apply through VTU Internyet).
+ * `listed` marks the domain Softmusk currently has on its VTU Internyet page.
+ */
+export const VTU_TRACKS = [
+  {
+    slug: "full-stack",
+    keyword: "CS VTU internship",
+    title: "Full Stack Development",
+    branches: "CSE · ISE · AI & ML · CSE (Data Science)",
+    description:
+      "Build a complete web app the way our client teams do: React front ends, Node.js and Next.js APIs, a SQL database, authentication and a real deployment, reviewed in pull requests by senior developers.",
+    skills: ["React", "Next.js", "Node.js", "PostgreSQL", "Git"],
+    image: "/images/domains/nextjs_postgres.jpg",
+    listed: true,
+  },
+  {
+    slug: "cloud-devops",
+    keyword: "Cloud & DevOps internship",
+    title: "Cloud & DevOps",
+    branches: "CSE · ISE · AI & ML",
+    description:
+      "Run software in production: Linux servers, Docker containers, CI/CD pipelines and AWS deployments, plus the monitoring and backups that keep client systems online.",
+    skills: ["AWS", "Linux", "Docker", "CI/CD"],
+    image: "/images/domains/cloud_devops.jpg",
+    listed: false,
+  },
+  {
+    slug: "electronics-iiot",
+    keyword: "Electronics VTU internship",
+    title: "Electronics & Industrial IoT",
+    branches: "ECE · EEE · Instrumentation",
+    description:
+      "Connect hardware to software: interface sensors with ESP32 and Arduino boards, send readings over MQTT and build live dashboards for the IIoT systems we deliver to factories.",
+    skills: ["ESP32", "Sensors", "MQTT", "React"],
+    image: "/images/domains/react_iiot.jpg",
+    listed: false,
+  },
+  {
+    slug: "ui-ux",
+    keyword: "UI/UX internship",
+    title: "UI/UX Product Design",
+    branches: "All branches",
+    description:
+      "Design the screens our developers build: user flows, wireframes and design systems in Figma, handed off cleanly to Tailwind CSS components.",
+    skills: ["Figma", "Design systems", "Prototyping", "Tailwind CSS"],
+    image: "/images/domains/ui_ux.jpg",
+    listed: false,
+  },
+] as const;

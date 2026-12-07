@@ -1,8 +1,8 @@
 // /llms.txt — a plain-Markdown summary of Softmusk for AI assistants and answer engines (llmstxt.org).
 // Built from the same data as the pages, so it stays in sync.
 import { FULL_ADDRESS, SITE, absoluteUrl } from "@/lib/site";
-import { HOME_FAQS, INTERNSHIP_FAQS, PRODUCTS_FAQS, SERVICES_FAQS, WORKSHOP_FAQS, type Faq } from "@/lib/faqs";
-import { DIPLOMA_GROUPS, DIPLOMA_TRACKS, INTERNSHIP_DURATION, INTERNSHIP_TRACKS, WORKSHOP_TOPICS } from "@/lib/programs";
+import { HOME_FAQS, INTERNSHIP_FAQS, PRODUCTS_FAQS, SERVICES_FAQS, VTU_FAQS, WORKSHOP_FAQS, type Faq } from "@/lib/faqs";
+import { DIPLOMA_GROUPS, DIPLOMA_TRACKS, INTERNSHIP_DURATION, INTERNSHIP_TRACKS, VTU_TRACKS, WORKSHOP_TOPICS } from "@/lib/programs";
 import { servicesData } from "../(public)/services/[slug]/data";
 import { productsData } from "../(public)/products/[slug]/data";
 
@@ -25,6 +25,7 @@ function build() {
     const list = DIPLOMA_TRACKS.filter((t) => t.group === g.id).map((t) => ("badge" in t ? `${t.title} (${t.badge})` : t.title));
     return `- ${g.label}: ${list.join(", ")}`;
   }).join("\n");
+  const vtu = VTU_TRACKS.map((t) => `- ${t.title} (${t.branches})${t.listed ? ", listed on VTU Internyet" : ""}`).join("\n");
 
   return `# ${SITE.legalName}
 
@@ -65,6 +66,14 @@ ${diploma}
 Details: ${absoluteUrl("/internships")} · Apply: ${absoluteUrl("/internship-registration")}
 VTU students: students of VTU-affiliated colleges apply through the VTU Internyet portal: ${SITE.vtuInternyet}
 
+## VTU Internship in Belgaum (Belagavi)
+
+${SITE.legalName} is listed on VTU Internyet. Students of VTU-affiliated colleges intern on site at the Belagavi office. Domains:
+
+${vtu}
+
+Details: ${absoluteUrl("/vtu-internship")} · Apply on VTU Internyet: ${SITE.vtuInternyet}
+
 ## Campus workshops
 
 Hands-on technical workshops for engineering and degree colleges in Karnataka. Topics: ${WORKSHOP_TOPICS.join(", ")}. Details: ${absoluteUrl("/workshops")}
@@ -76,13 +85,14 @@ Hands-on technical workshops for engineering and degree colleges in Karnataka. T
 - [Products](${absoluteUrl("/products")})
 - [Portfolio](${absoluteUrl("/portfolio")})
 - [Internships](${absoluteUrl("/internships")})
+- [VTU Internship in Belgaum](${absoluteUrl("/vtu-internship")})
 - [Workshops](${absoluteUrl("/workshops")})
 - [Careers](${absoluteUrl("/careers")})
 - [Contact](${absoluteUrl("/contact")})
 
 ## FAQ
 
-${faqBlock([...HOME_FAQS, ...SERVICES_FAQS, ...PRODUCTS_FAQS, ...INTERNSHIP_FAQS, ...WORKSHOP_FAQS])}
+${faqBlock([...HOME_FAQS, ...SERVICES_FAQS, ...PRODUCTS_FAQS, ...INTERNSHIP_FAQS, ...VTU_FAQS, ...WORKSHOP_FAQS])}
 `;
 }
 

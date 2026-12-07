@@ -169,9 +169,9 @@ const officePlace = {
 export function internshipCourses(
   tracks: readonly { title: string; description: string }[],
   duration?: string,
-  opts: { listName?: string; courseSuffix?: string } = {}
+  opts: { listName?: string; courseSuffix?: string; path?: string } = {}
 ) {
-  const { listName = "Softmusk internship tracks", courseSuffix = "Internship" } = opts;
+  const { listName = "Softmusk internship tracks", courseSuffix = "Internship", path = "/internships" } = opts;
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -183,7 +183,7 @@ export function internshipCourses(
         "@type": "Course",
         name: `${t.title} ${courseSuffix}`,
         description: t.description,
-        url: absoluteUrl("/internships"),
+        url: absoluteUrl(path),
         provider: { "@id": ORG_ID },
         ...(duration && { timeRequired: duration }),
         educationalCredentialAwarded: "Internship certificate",

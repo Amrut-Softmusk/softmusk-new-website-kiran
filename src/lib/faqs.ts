@@ -104,7 +104,42 @@ export const INTERNSHIP_FAQS: Faq[] = [
   },
   {
     q: "How do VTU students apply for a Softmusk internship?",
-    a: `If you study at a VTU-affiliated college, apply through VTU's official internship portal, VTU Internyet, at ${SITE.vtuInternyet}. Softmusk Info Pvt Ltd is listed there as an internship provider.`,
+    a: `If you study at a VTU-affiliated college, apply through VTU's official internship portal, VTU Internyet, at ${SITE.vtuInternyet}. Softmusk Info Pvt Ltd is listed there as an internship provider. Domains and steps are on ${SITE.url}/vtu-internship.`,
+  },
+];
+
+export const VTU_FAQS: Faq[] = [
+  {
+    q: "Does Softmusk offer a VTU internship in Belgaum?",
+    a: `Yes. ${SITE.legalName} is an IT company in Belagavi (Belgaum) listed on VTU Internyet, VTU's official internship portal. Students of VTU-affiliated colleges intern on site at our office, ${FULL_ADDRESS}.`,
+  },
+  {
+    q: "How do I apply for the Softmusk VTU internship?",
+    a: `Open Softmusk's page on VTU Internyet at ${SITE.vtuInternyet}, sign in with your VTU Internyet student account and apply. Our team reviews your application and contacts you with the batch and joining date.`,
+  },
+  {
+    q: "Is there a CS VTU internship at Softmusk?",
+    a: "Yes. CSE, ISE, AI & ML and CSE (Data Science) students can intern in Full Stack Development or Cloud & DevOps, working on live client projects with senior engineers.",
+  },
+  {
+    q: "Does Softmusk offer a Full Stack internship for VTU students?",
+    a: "Yes. Full Stack Development is our listing on VTU Internyet. You build a complete web app with React, Next.js, Node.js and PostgreSQL, use Git and pull requests, and deploy it.",
+  },
+  {
+    q: "Is there a Cloud or DevOps internship for VTU students in Belgaum?",
+    a: `Yes. The Cloud & DevOps internship covers Linux, Docker, CI/CD pipelines and AWS deployments at our Belagavi office. Message us on WhatsApp at ${SITE.phoneDisplay} to confirm seats for your batch, then apply through VTU Internyet.`,
+  },
+  {
+    q: "Is there an Electronics VTU internship at Softmusk?",
+    a: `Yes. ECE, EEE and Instrumentation students can intern in Electronics & Industrial IoT: sensor interfacing with ESP32 and Arduino, MQTT and live dashboards. Message us on WhatsApp at ${SITE.phoneDisplay} to confirm seats for your batch, then apply through VTU Internyet.`,
+  },
+  {
+    q: "Is the Softmusk VTU internship online or offline?",
+    a: "It is on site (offline) at the Softmusk office in Belagavi, so you work alongside the engineering team every day.",
+  },
+  {
+    q: "Will I get a certificate for the VTU internship?",
+    a: "Yes. Softmusk issues an internship certificate when you complete the internship. How it counts towards your VTU internship requirement is set by VTU and your college.",
   },
 ];
 

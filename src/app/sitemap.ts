@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/products", 0.9, "monthly", ownImages(...Object.values(productsData).map((p) => p.heroImage))),
     page("/contact", 0.9),
     page("/internships", 0.8, "weekly", ownImages("/slide-intern.jpg")),
+    page("/vtu-internship", 0.8, "weekly", ownImages("/slide-intern.jpg", "/images/domains/nextjs_postgres.jpg", "/images/domains/cloud_devops.jpg", "/images/domains/react_iiot.jpg")),
     page("/internship-registration", 0.7),
     page("/workshops", 0.7, "monthly", ownImages("/step_learn.jpg")),
     page("/portfolio", 0.7),

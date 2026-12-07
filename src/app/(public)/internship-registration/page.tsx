@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Landmark, Mail } from "lucide-react";
@@ -120,7 +121,10 @@ export default function RegistrationPage() {
             <div>
               <p className="font-bold text-slate-900">Studying at a VTU-affiliated college?</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                VTU students apply for the internship through the official VTU Internyet portal.
+                VTU students apply for the internship through the official VTU Internyet portal.{" "}
+                <Link href="/vtu-internship" className="font-semibold text-blue-600 underline-offset-4 hover:underline">
+                  See VTU domains
+                </Link>
               </p>
               <a
                 href={SITE.vtuInternyet}
