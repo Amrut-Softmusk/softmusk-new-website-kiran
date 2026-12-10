@@ -14,6 +14,11 @@ export const SITE = {
   email: "service@softmusk.com",
   phone: "+918971020906",
   phoneDisplay: "+91 89710 20906",
+  /** Additional phone numbers, shown in the footer. */
+  morePhones: [
+    { phone: "+919591211023", display: "+91 95912 11023" },
+    { phone: "+919742803658", display: "+91 97428 03658" },
+  ],
   whatsapp: "https://wa.me/918971020906",
   /** VTU's official internship portal: students of VTU-affiliated colleges apply here. */
   vtuInternyet: "https://vtu.internyet.in/companies/softmusk-info-pvt-ltd",

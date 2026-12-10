@@ -1,11 +1,13 @@
+import type { ElementType } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon, FacebookIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { SITE, FULL_ADDRESS } from "@/lib/site";
 
-const CONTACT_LINKS = [
+const CONTACT_LINKS: { icon: ElementType; label: string; href: string; external?: boolean }[] = [
   { icon: Phone, label: SITE.phoneDisplay, href: `tel:${SITE.phone}` },
+  ...SITE.morePhones.map((p) => ({ icon: Phone, label: p.display, href: `tel:${p.phone}` })),
   { icon: WhatsAppIcon, label: "WhatsApp us", href: SITE.whatsapp, external: true },
   { icon: Mail, label: SITE.email, href: `mailto:${SITE.email}` },
 ];
